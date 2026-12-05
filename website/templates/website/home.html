@@ -1,0 +1,504 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CadPoint Technologies - Company services, certifications and courses">
+
+  <title>{{ company_name }} | CadPoint Technologies</title>
+
+  <link rel="stylesheet" href="{% static 'website/style.css' %}">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header class="site-header">
+
+    <a class="brand" href="#home">
+      <img src="{% static 'images/cadpoint_logo.png' %}" alt="CadPoint Technologies Logo" class="brand-logo">
+    </a>
+
+    <nav class="nav">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#content">Our Content</a>
+    </nav>
+
+    <a class="enquiry-link" href="{{ enquiry_url }}" target="_blank" rel="noopener">
+      For Enquiry ↗
+    </a>
+
+  </header>
+
+
+  <main>
+
+    <!-- HOME / HERO SECTION -->
+
+    <section class="section hero" id="home">
+
+      <!-- LEFT CONTENT -->
+
+      <div class="hero-copy">
+
+        <p class="eyebrow">
+          WELCOME TO {{ company_name|upper }}
+        </p>
+
+        <h1>
+          Ideas into
+          <span>inspiring spaces</span><br>
+          and smart solutions.
+        </h1>
+
+        <p class="hero-text">
+          Design. Technology. Creativity.
+        </p>
+
+        <div class="hero-actions">
+
+          <a class="button button-dark" href="#services">
+            Explore services
+          </a>
+
+          <a class="text-link" href="tel:{{ phone }}">
+            Call {{ phone }}
+          </a>
+
+        </div>
+
+      </div>
+
+
+      <!-- RIGHT SIDE IMAGE -->
+
+      <div class="hero-visual">
+
+        <img src="{% static 'images/homeimage.jpeg' %}"
+          alt="CadPoint Technologies - Precision, Innovation and Expertise" class="hero-image" loading="eager">
+
+      </div>
+
+
+      <!-- HERO FOOTER -->
+
+      <div class="hero-footer">
+
+        <span>PRECISION · INNOVATION · EXPERTISE</span>
+
+        <span>{{ phone }}</span>
+
+      </div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+
+    <section class="section about" id="about">
+
+      <div class="about-logo">
+
+        <img src="{% static 'images/ed1.JPG' %}" alt="Edifice Technologies Logo">
+
+      </div>
+
+      <div class="section-heading">
+
+        <h2>
+          Who we <em>are.</em>
+        </h2>
+
+        <p>
+          {{ intro }}
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- SERVICES SECTION -->
+
+    <section class="section services" id="services">
+
+      <div class="section-kicker">
+        02 / WHAT WE DO
+      </div>
+
+      <div class="section-title-row">
+
+        <h2>
+          Our <em>services.</em>
+        </h2>
+
+        <p>
+          Expertise That Moves Ideas Forward.
+        </p>
+
+      </div>
+
+
+      <div class="service-list">
+
+        {% for service in services %}
+
+        <article class="service-item">
+
+          <span class="service-number">
+            {{ service.number }}
+          </span>
+
+          <div class="service-name">
+
+            <h3>
+              {{ service.name }}
+            </h3>
+
+            {% if service.name == "CAD" or service.name == "CAD & BIM" %}
+
+            <div class="course-dropdown">
+
+              <button class="dropdown-btn" type="button">
+                View Courses
+                <span class="dropdown-arrow">⌄</span>
+              </button>
+
+              <div class="dropdown-content">
+
+                <a href="{{ enquiry_url }}" target="_blank" rel="noopener">
+                  MECHANICAL CAD <span>↗</span>
+                </a>
+
+                <a href="{{ enquiry_url }}" target="_blank" rel="noopener">
+                  ELECTRICAL CAD <span>↗</span>
+                </a>
+
+                <a href="{{ enquiry_url }}" target="_blank" rel="noopener">
+                  CIVIL CAD <span>↗</span>
+                </a>
+
+              </div>
+
+            </div>
+
+            {% endif %}
+
+          </div>
+
+          <p>
+            {{ service.description }}
+          </p>
+
+          <span class="service-arrow">
+            ↗
+          </span>
+
+        </article>
+
+        {% endfor %}
+
+      </div>
+
+    </section>
+
+
+    <!-- CERTIFICATIONS SECTION -->
+
+    <section class="section certifications" id="certifications">
+
+      <div class="section-kicker">
+    
+      </div>
+
+      <div class="cert-layout">
+
+        <div class="cert-heading">
+
+          <h2>
+            Certifications &<br>
+            <em>recognition.</em>
+          </h2>
+
+          <p class="muted">
+            Credentials that support our commitment to quality.
+          </p>
+
+        </div>
+
+
+        <div class="cert-content">
+
+          <div class="cert-list">
+
+            <article class="cert-item">
+
+              <div class="cert-images">
+
+                <img src="{% static 'images/Certificate2.JPG' %}" alt="Certificate 2">
+
+                <img src="{% static 'images/certificate3.JPG' %}" alt="Certificate 3">
+
+              </div>
+
+            </article>
+
+
+            <article class="cert-item">
+
+              <div class="cert-images">
+
+                <img src="{% static 'images/Certificate7.jpg' %}" alt="Certificate 7">
+
+                <img src="{% static 'images/Certificate6.jpg' %}" alt="Certificate 6">
+
+              </div>
+
+            </article>
+
+
+            <article class="cert-item">
+
+              <div class="cert-images">
+
+                <img src="{% static 'images/Certificate1.jpg' %}" alt="Certificate 1">
+
+                <img src="{% static 'images/Certificate4.JPG' %}" alt="Certificate 4">
+
+              </div>
+
+            </article>
+
+          </div>
+
+
+          <!-- CERTIFICATION LOGOS -->
+
+          <div class="cert-logos">
+
+            <div class="cert-logo">
+              <img src="{% static 'images/ad.png' %}" alt="CadPoint">
+            </div>
+
+            <div class="cert-logo">
+              <img src="{% static 'images/nsdc1.png' %}" alt="NSDC">
+            </div>
+
+            <div class="cert-logo">
+              <img src="{% static 'images/sted.png' %}" alt="STED">
+            </div>
+
+            <div class="cert-logo">
+              <img src="{% static 'images/skillindia.jpg' %}" alt="Skill India">
+            </div>
+
+            <div class="cert-logo">
+              <img src="{% static 'images/Bentleylogo.jpg' %}" alt="Bentley">
+            </div>
+
+            <div class="cert-logo">
+              <img src="{% static 'images/bim.jpg' %}" alt="BIM">
+            </div>
+
+            <div class="cert-logo">
+              <img src="{% static 'images/python.jpg' %}" alt="Python">
+            </div>
+
+            <div class="cert-logo">
+              <img src="{% static 'images/ai.jpg' %}" alt="Artificial Intelligence">
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- OUR CONTENT SECTION -->
+
+    <section class="section content-section" id="content">
+
+      <div class="section-kicker">
+   
+      </div>
+
+      <div class="section-title-row">
+
+        <h2>
+          Our <em>content.</em>
+        </h2>
+
+     
+
+      </div>
+
+
+      <div class="content-grid">
+
+        {% for card in content_cards %}
+
+        <article class="content-card">
+
+          <div class="card-art">
+
+            <img src="{% static card.image %}" alt="{{ card.title }}" class="card-image">
+
+            <div class="card-overlay"></div>
+
+            <span class="card-number">
+             
+            </span>
+
+            <div class="card-image-title">
+              <b>{{ card.title|upper }}</b>
+              <p>Explore our work and creativity</p>
+            </div>
+
+            <span class="card-arrow">↗</span>
+
+          </div>
+
+          <div class="card-info">
+
+            <div>
+              <h3>{{ card.title }}</h3>
+              <p>{{ card.description }}</p>
+            </div>
+
+            <span class="info-arrow">↗</span>
+
+          </div>
+
+        </article>
+
+        {% endfor %}
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+
+  <footer class="footer">
+
+    <div class="footer-main">
+
+      <div class="footer-brand">
+
+        <img src="{% static 'images/cadpoint_logo.png' %}" alt="CadPoint Technologies Logo" class="footer-logo">
+
+        <h2>
+          Let's create<br>
+          something great.
+        </h2>
+
+      </div>
+
+
+      <div class="footer-contact">
+
+        <p>
+          {{ address }}
+        </p>
+
+        <p>
+          {{ phone }} ,  {{landline}}
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <!-- BRANCHES -->
+
+    <div class="footer-branches">
+
+      <h3>
+        Our Branches
+      </h3>
+
+      <div class="branch-list">
+
+        <div class="branch-item">
+
+          <span class="branch-number"></span>
+
+          <h4>
+            <a href="{{ enquiry_url }}" target="_blank" rel="noopener">
+              {{ branch2 }}
+            </a>
+          </h4>
+
+        </div>
+
+
+        <div class="branch-item">
+
+          <span class="branch-number"></span>
+
+          <h4>
+            <a href="{{ enquiry_url }}" target="_blank" rel="noopener">
+              {{ branch1 }}
+            </a>
+          </h4>
+
+        </div>
+
+
+        <div class="branch-item">
+
+          <span class="branch-number"></span>
+
+          <h4>
+            <a href="{{ enquiry_url }}" target="_blank" rel="noopener">
+              {{ branch3 }}
+            </a>
+          </h4>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- WEBSITE -->
+
+    <div class="footer-website">
+
+      <h3>
+        Our Website
+      </h3>
+
+      <a href="https://cadpoint.in/" target="_blank" rel="noopener">
+        cadpoint ↗
+      </a>
+
+    </div>
+
+
+    <!-- COPYRIGHT -->
+
+    <div class="copyright">
+
+      © {% now "Y" %} {{ company_name }}. All rights reserved.
+
+    </div>
+
+  </footer>
+
+</body>
+
+</html>
